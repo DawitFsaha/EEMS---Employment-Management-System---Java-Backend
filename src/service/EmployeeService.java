@@ -102,4 +102,22 @@ public class EmployeeService {
         return employeeRepository.update(employee);
     }
 
+    public boolean performEmployeeTransferDemo() throws SQLException {
+        List<Employee> employees = getAllEmployees();
+        List<Department> allDepartments = departmentRepository.findAll();
+        
+        if (employees.size() >= 1 && allDepartments.size() >= 2) {
+            Employee employee = employees.get(0);
+            Department targetDept = allDepartments.stream()
+                .filter(d -> d.getDepartmentId() != employee.getDepartmentId())
+                .findFirst()
+                .orElse(null);
+                
+            if (targetDept != null) {
+                return transferEmployeeToDepartment(employee.getEmployeeId(), targetDept.getDepartmentId());
+            }
+        }
+        return false;
+    }
+
 }

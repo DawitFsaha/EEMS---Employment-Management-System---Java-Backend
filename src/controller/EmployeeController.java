@@ -45,4 +45,8 @@ public class EmployeeController {
     public boolean transferEmployeeToDepartment(int employeeId, int newDepartmentId) throws SQLException {
         return employeeService.transferEmployeeToDepartment(employeeId, newDepartmentId);
     }
+
+    public boolean performEmployeeTransferDemo() throws SQLException {
+        return employeeService.performEmployeeTransferDemo();
+    }
 }

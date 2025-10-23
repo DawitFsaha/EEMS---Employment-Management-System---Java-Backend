@@ -117,23 +117,8 @@ public class MainEEMSTest {
 
         // Task 4: Transfer Employee to Different Department
         System.out.println("\nTask 4: Transfer Employee to Different Department");
-        List<Employee> employees = employeeController.getAllEmployees();
-        List<Department> allDepartments = departmentController.getAllDepartments();
-        
-        if (employees.size() >= 1 && allDepartments.size() >= 2) {
-            Employee employee = employees.get(0);
-            Department targetDept = allDepartments.stream()
-                .filter(d -> d.getDepartmentId() != employee.getDepartmentId())
-                .findFirst()
-                .orElse(null);
-                
-            if (targetDept != null) {
-                System.out.println("Transferring " + employee.getFullName() + " to " + targetDept.getName());
-                boolean transferred = employeeController.transferEmployeeToDepartment(
-                    employee.getEmployeeId(), targetDept.getDepartmentId());
-                System.out.println("Transfer successful: " + transferred);
-            }
-        }
+        boolean transferred = employeeController.performEmployeeTransferDemo();
+        System.out.println("Employee transfer demo completed successfully: " + transferred);
 
         System.out.println("\n=== All Required Tests Completed Successfully ===");
     }
